@@ -43,7 +43,17 @@
 
 ## 设置与数据使用
 
-**设置 → DOI 管理 Plus** 可切换知网优先、题名检索、新条目自动处理和结果标签。新条目自动处理和标签默认关闭。启用自动处理后，个人文库新条目会直接写入，不显示预览。插件不会定期扫描整个文库。仅清理与配置名称相同的自动标签，保留手动标签。
+**设置 → DOI 管理 Plus** 可切换知网优先、题名检索、新条目自动处理和结果标签。新条目自动处理默认关闭。启用自动处理后，个人文库新条目会直接写入，不显示预览。插件不会定期扫描整个文库。
+
+结果标签沿用原版默认值。可在设置中自定义，清空对应输入框可关闭该标签。
+
+| 结果 | 默认标签 |
+| --- | --- |
+| DOI 格式无法识别 | `⚠️ Invalid DOI` |
+| 有多个候选 DOI | `❓ Multiple DOI` |
+| 未找到可靠匹配 | `⛔ No DOI found` |
+
+插件仅清理与配置名称相同的自动标签，保留手动标签。网络异常、知网访问受限或 DOI 暂未解析时不会添加结果标签。
 
 联网验证或转换会向 DOI.org、shortDOI.org 发送标识符。检索缺失值可能向知网发送题名或文献链接，向 Crossref 发送题名、第一作者、年份和刊名。知网页面在 Zotero 浏览器环境中加载，可能使用已有的网站会话。插件不上传笔记、附件、批注或整个 Extra 字段。仅离线命令读取剪贴板文本。
 
@@ -56,6 +66,8 @@ Download the [latest XPI](https://github.com/skymagician/zotero-shortdoi/release
 A batch shares duplicate requests, limits requests per service and lets you retry pending items until you close the review panel. All changes are selected initially. Saving is incremental. Stopping does not undo completed saves. A valid DOI registration alone does not prove that the DOI belongs to the selected paper.
 
 Online operations send identifiers to DOI.org or shortDOI.org. Missing-DOI searches may send titles or record links to CNKI and bibliographic metadata to Crossref. CNKI can require authentication or verification. Only the offline RefWorks command reads clipboard text. Background processing of new personal-library items is opt-in and bypasses preview. There is no scheduled full-library scan.
+
+Result tags use the original defaults of `⚠️ Invalid DOI`, `❓ Multiple DOI` and `⛔ No DOI found`. Clear a field in Settings to disable that tag. Temporary service failures do not add tags.
 
 ## Development
 

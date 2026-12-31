@@ -24,6 +24,14 @@ async function test() {
     await delay(1500);
     out.auto = prefs.document.querySelector('[preference="extensions.doiplus.autoretrieve"]')?.value;
     out.cnki = prefs.document.querySelector('[preference="extensions.doiplus.cnki"]')?.label;
+    const expectedTags = ['⚠️ Invalid DOI', '❓ Multiple DOI', '⛔ No DOI found'];
+    out.resultTags = ['format', 'ambiguous', 'missing'].map(
+      (key) => prefs.document.querySelector('[preference="extensions.doiplus.tag_' + key + '"]')?.value
+    );
+    assert(
+      expectedTags.every((tag, i) => out.resultTags[i] === tag),
+      'original tag defaults'
+    );
     prefs.close();
     assert(out.auto === 'none' && out.cnki?.includes('知网'), 'preference values');
     const menu = Zotero.MenuManager._menuManager
@@ -126,6 +134,36 @@ async function test() {
       Zotero.Utilities.Internal.getClipboard = getClipboard;
     }
     if (!live) {
+      const invalid = await article({ title: 'Malformed', DOI: 'bad DOI' });
+      const ambiguous = await article({ title: 'Two hints', url, extra: 'DOI: 10.1234/conflict' });
+      const missing = await article({ title: 'Missing', date: '2020', publicationTitle: 'Journal' });
+      const get = Zotero.HTTP.request;
+      Zotero.HTTP.request = async (method, target, opts) =>
+        target.startsWith('https://api.crossref.org/works?')
+          ? { status: 200, responseText: JSON.stringify({ message: { items: [] } }) }
+          : get(method, target, opts);
+      try {
+        for (const [i, item] of [invalid, ambiguous, missing].entries()) {
+          const preview = await run(i === 0 ? 2 : 0, [item]);
+          assert(preview.includes(expectedTags[i]) && !item.hasTag(expectedTags[i]), 'tag preview ' + i);
+          click('apply');
+          await review();
+          click('close');
+          assert(
+            item.getTags().some((t) => t.type === 1 && t.tag === expectedTags[i]),
+            'automatic tag ' + i
+          );
+        }
+        invalid.setField('DOI', doi);
+        await invalid.saveTx();
+        await run(2, [invalid]);
+        click('apply');
+        await review();
+        click('close');
+        assert(!invalid.hasTag(expectedTags[0]), 'clear resolved tag');
+      } finally {
+        Zotero.HTTP.request = get;
+      }
       const items = [];
       for (let i = 1; i <= 120; i++) items.push(await article({ title: 'Batch ' + i, url }));
       calls = 0;

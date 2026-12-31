@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "DOI Manager Plus",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "author": "skymagician, based on DOI Manager by Brenton M. Wiernik",
   "description": "Review and apply batch DOI lookups, validation and shortDOI conversions with CNKI and Crossref.",
   "homepage_url": "https://github.com/skymagician/zotero-shortdoi",
