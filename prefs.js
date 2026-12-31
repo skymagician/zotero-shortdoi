@@ -1,4 +1,7 @@
- pref("extensions.shortdoi.autoretrieve", "long");
- pref("extensions.shortdoi.tag_invalid", "\u26A0\uFE0F Invalid DOI");
- pref("extensions.shortdoi.tag_multiple", "\u2753 Multiple DOI");
- pref("extensions.shortdoi.tag_nodoi", "\u26D4 No DOI found");
+// SPDX-License-Identifier: MPL-2.0
+pref('extensions.doiplus.autoretrieve', 'none');
+pref('extensions.doiplus.cnki', true);
+pref('extensions.doiplus.search', true);
+pref('extensions.doiplus.tag_format', '');
+pref('extensions.doiplus.tag_ambiguous', '');
+pref('extensions.doiplus.tag_missing', '');
